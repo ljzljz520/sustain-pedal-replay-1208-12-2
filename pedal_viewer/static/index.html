@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>延音踏板演奏查看器</title>
+  <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+  <header>
+    <h1>延音踏板演奏查看器</h1>
+    <div class="controls">
+      <label>采样率
+        <select id="sample-rate">
+          <option value="48000" selected>48000 Hz</option>
+          <option value="44100">44100 Hz</option>
+          <option value="96000">96000 Hz</option>
+        </select>
+      </label>
+      <label>喂入块大小
+        <select id="chunk-size">
+          <option value="0" selected>整段一次读完</option>
+          <option value="1">每块 1 字节</option>
+          <option value="1,1,7,3,64,255">突发混合块</option>
+        </select>
+      </label>
+      <button id="reload" type="button">重新加载排练素材</button>
+      <span id="status"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>踏板状态带（CC64）</h2>
+      <div id="pedal-bands"></div>
+    </section>
+
+    <section class="panel">
+      <h2>音符泳道：<span class="legend lift">蓝色标记 = 手指抬起</span>
+        <span class="legend stop">红色标记 = 实际止音</span></h2>
+      <div id="timeline-scroll">
+        <div id="timeline"></div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>止音先后顺序</h2>
+      <ol id="stop-order"></ol>
+    </section>
+
+    <section class="panel">
+      <h2>逐音明细</h2>
+      <div class="table-wrap">
+        <table id="note-table">
+          <thead>
+            <tr>
+              <th>id</th><th>通道</th><th>音高</th><th>力度</th>
+              <th>按下 tick</th><th>抬起 tick / 帧</th>
+              <th>止音 tick / 帧</th><th>止音原因</th><th>延迟(tick)</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div id="tooltip" hidden></div>
+  <script src="/app.js"></script>
+</body>
+</html>
