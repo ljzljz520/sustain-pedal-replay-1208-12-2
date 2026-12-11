@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>制音机构验收台</title>
+  <link rel="stylesheet" href="/acceptance.css">
+</head>
+<body>
+  <header>
+    <h1>制音机构验收台</h1>
+    <p class="sub">按琴开单 · 踏板动作轨与拾音实录并排对照 · 逐弦量测尾音 · 签检验单</p>
+    <div class="controls">
+      <label>选择琴
+        <select id="piano-select"></select>
+      </label>
+      <button id="open-piano" type="button">打开这架琴</button>
+      <button id="sign-sheet" type="button" disabled>签检验单</button>
+      <span id="status"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="sheet-panel" hidden>
+      <h2>检验单 <span id="order-tag"></span></h2>
+      <div id="sheet-summary" class="summary"></div>
+      <div id="cert-area" class="cert" hidden></div>
+    </section>
+
+    <section class="panel" id="play-panel" hidden>
+      <h2>并排对照
+        <span class="legend pedal">踏板动作轨</span>
+        <span class="legend audio">拾音实录</span>
+        <span class="legend anomaly">异常尾音</span>
+      </h2>
+      <div class="transport">
+        <button id="play-pause" type="button">播放</button>
+        <span id="play-clock">0.00 s</span>
+        <span class="hint">播放头扫过两条轨，蓝色区段为踏板下行，红色脉冲为弦振尾音。</span>
+      </div>
+      <div id="stage">
+        <div class="track-label">踏板</div>
+        <div id="pedal-lane" class="lane"><div id="playhead"></div></div>
+        <div class="track-label">拾音</div>
+        <div id="audio-lane" class="lane"></div>
+      </div>
+    </section>
+
+    <section class="panel" id="anom-panel" hidden>
+      <h2>异常尾音（点记录可直接回听）</h2>
+      <table id="anom-table">
+        <thead>
+          <tr><th>弦</th><th>踏板拍点</th><th>状态</th><th>最后可闻帧</th><th>证据记录</th><th></th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div id="replay-box" class="replay" hidden>
+        <div class="replay-title" id="replay-title"></div>
+        <canvas id="replay-canvas" width="720" height="120"></canvas>
+        <button id="replay-play" type="button">回放这段尾音</button>
+        <span id="replay-status"></span>
+      </div>
+    </section>
+
+    <section class="panel" id="releases-panel" hidden>
+      <h2>逐次释放的制音间隔</h2>
+      <div class="table-wrap">
+        <table id="release-table">
+          <thead>
+            <tr><th>踏板帧</th><th>通道</th><th>弦</th><th>松键帧</th><th>尾音起点帧</th><th>制音间隔(帧)</th><th>状态</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="/acceptance.js"></script>
+</body>
+</html>
